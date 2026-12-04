@@ -1,0 +1,5 @@
+{
+  "crons": [{ "path": "/api/cron", "schedule": "0 5 * * *" }],
+  "rewrites": [{ "source": "/api/requests/:id/status", "destination": "/api/status?id=:id" }],
+  "functions": { "api/*.js": { "maxDuration": 15 } }
+}

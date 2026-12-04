@@ -1,0 +1,1 @@
+{"name":"donasi-bahasan-teknologi-seru","version":"2.0.0","type":"module","private":true,"engines":{"node":"22.x"},"scripts":{"test":"node test/run.mjs && node test/firebase.mjs"}}
