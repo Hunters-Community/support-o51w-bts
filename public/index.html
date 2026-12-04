@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dukung Bahasan Teknologi Seru</title>
+<meta name="description" content="Dukung kanal Bahasan Teknologi Seru, atau donasi untuk request topik video prioritas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#0a0a0a;--panel:#141414;--panel2:#1b1b1b;--line:#2a2a2a;--fg:#f5f1ec;--mute:#a39b92;--o:#ff6a13;--o2:#ff8f4d;--ink:#1a0c02;--ok:#4ade9a;--bad:#ff5d5d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "DM Sans",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+.wrap{max-width:680px;margin:0 auto;display:grid;gap:44px}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,9vw,54px);line-height:1.02;font-weight:800}
+h2{font-size:26px;font-weight:800}
+p{margin:0}
+.hero{padding-top:max(36px,env(safe-area-inset-top,0px));display:grid;gap:14px}
+.hero h1 em{font-style:normal;color:var(--o)}
+.lead{color:var(--mute);max-width:46ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--panel2);border-radius:14px;padding:4px;gap:4px}
+.tabs button{background:transparent;color:var(--mute);border:0;border-radius:11px;padding:10px;font:700 15px "DM Sans",sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--o);color:var(--ink)}
+label{display:grid;gap:6px;font-weight:700;font-size:14px}
+input,textarea{font:inherit;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-width:0}
+textarea{min-height:84px;resize:vertical}
+:focus-visible{outline:3px solid var(--o2);outline-offset:2px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:700 14px "DM Sans",sans-serif;cursor:pointer}
+.presets button[aria-pressed="true"]{border-color:var(--o);color:var(--o)}
+.cta{background:var(--o);color:var(--ink);border:0;border-radius:14px;padding:15px 20px;font:800 17px "DM Sans",sans-serif;cursor:pointer}
+.cta:disabled{opacity:.5}
+.hint{font-size:13px;color:var(--mute)}
+.err{color:var(--bad);font-size:14px;min-height:1em}
+.sec{display:grid;gap:14px}
+.sec .sub{color:var(--mute);font-size:14px;margin-top:-8px}
+.q{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.item{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.item.top{border-color:var(--o)}
+.rank{font:800 40px/1 "Bricolage Grotesque",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--o);min-width:44px}
+.who{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.who b{font-size:17px;overflow-wrap:anywhere}
+.amt{font:800 18px "Bricolage Grotesque",sans-serif;color:var(--o)}
+.msg{color:var(--mute);overflow-wrap:anywhere;font-size:15px}
+.bar{height:5px;border-radius:3px;background:var(--panel2);grid-column:2;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--o)}
+.reply{grid-column:2;background:var(--panel2);border-left:3px solid var(--o);border-radius:8px;padding:8px 12px;font-size:14px}
+.reply small{display:block;color:var(--o);font-weight:700}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--mute)}
+.wish{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.wish a{display:grid;gap:8px;background:var(--panel);border:1px solid var(--o);border-radius:16px;padding:14px;color:var(--fg);text-decoration:none}
+.wish img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.done{opacity:.8}
+.done .rank{-webkit-text-stroke-color:var(--ok)}
+.lb{counter-reset:n;display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.lb li{counter-increment:n;display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.lb li::before{content:counter(n);font:800 22px "Bricolage Grotesque",sans-serif;color:var(--o);width:30px}
+.lb li.empty{display:block;border:1px dashed var(--line);color:var(--mute);text-align:center}.lb li.empty::before{content:none}
+.lb li:first-child:not(.empty){border-color:var(--o)}
+.lb span{flex:1;overflow-wrap:anywhere;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:16px;z-index:9}
+.modal[hidden]{display:none}
+.box{background:var(--panel);border:1px solid var(--o);border-radius:22px;padding:22px;max-width:380px;width:100%;display:grid;gap:12px;text-align:center;max-height:92vh;overflow:auto}
+.box img.qr{width:100%;max-width:280px;margin:0 auto;border-radius:12px;background:#fff;padding:8px}
+.box .code{font:800 22px "Bricolage Grotesque",sans-serif;color:var(--o)}
+.link{color:var(--o2)}
+footer{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <h1>Dukung <em>Bahasan Teknologi Seru</em></h1>
+    <p class="lead">Donasimu membantu video terus dibuat. Mau topikmu dibahas lebih dulu? Pilih Request topik, tiga donasi terbesar jadi konten berikutnya.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="fh">
+    <h2 id="fh">Donasi lewat QRIS</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tabS" aria-selected="true" type="button">Dukung saja</button>
+      <button role="tab" id="tabR" aria-selected="false" type="button">Request topik</button>
+    </div>
+    <form id="f" autocomplete="off" style="display:grid;gap:14px">
+      <label for="nama">Nama (boleh dikosongkan)<input id="nama" maxlength="30" placeholder="Anonim"></label>
+      <label for="pesan"><span id="plabel">Pesan (boleh dikosongkan)</span><textarea id="pesan" maxlength="250"></textarea></label>
+      <div>
+        <div class="presets" id="presets" aria-label="Pilih jumlah"></div>
+      </div>
+      <label for="jumlah">Jumlah (Rp)<input id="jumlah" type="number" inputmode="numeric" min="1000" step="1000" required></label>
+      <button class="cta" id="kirim" type="submit">Lanjut bayar</button>
+      <p class="err" id="err" role="alert"></p>
+      <p class="hint">Pembayaran diproses lewat Saweria. Nama, jumlah, dan pesanmu tampil di halaman ini. Jangan menulis data pribadi di pesan.</p>
+    </form>
+  </section>
+
+  <section class="sec" id="qSec" aria-labelledby="hq">
+    <h2 id="hq">3 donatur teratas</h2>
+    <p class="sub">Request dari donasi terbesar jadi konten berikutnya.</p>
+    <ol class="q" id="antre"><li class="empty">Memuat…</li></ol>
+  </section>
+
+  <section class="sec" id="wishSec" hidden aria-labelledby="hw">
+    <h2 id="hw">Wishlist</h2>
+    <p class="sub">Barang yang ingin dibeli dari dukungan kalian.</p>
+    <div class="wish" id="wish"></div>
+  </section>
+
+  <section class="sec" id="doneSec" aria-labelledby="hd">
+    <h2 id="hd">Sudah dibuat</h2>
+    <ol class="q" id="selesai"></ol>
+  </section>
+
+  <section class="sec" id="supSec" aria-labelledby="hp">
+    <h2 id="hp">Pendukung terbaru</h2>
+    <ol class="q" id="pendukung"></ol>
+  </section>
+
+
+  <footer>Dibuat 100% pakai kode. Donasi ke akun Saweria <span id="usr"></span>.</footer>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <h3 id="mt">Scan untuk membayar</h3>
+    <div class="code" id="mcode"></div>
+    <div id="mpay"></div>
+    <p class="hint" id="mstat">Menunggu pembayaran…</p>
+    <a class="link" id="murl" target="_blank" rel="noopener" hidden>Buka halaman pembayaran</a>
+    <button class="cta" id="mclose" type="button" style="background:var(--panel2);color:var(--fg)">Tutup</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var mode="support",min=5000,state=null,polling=null;
+  var PRESETS={support:[5000,10000,25000,50000],request:[25000,50000,100000,250000]};
+  var rp=function(n){return "Rp"+Number(n).toLocaleString("id-ID")};
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function safeUrl(u){return typeof u==="string"&&/^https:\/\//.test(u)?u:null}
+
+  function setMode(m){
+    mode=m;
+    $("tabS").setAttribute("aria-selected",m==="support");$("tabR").setAttribute("aria-selected",m==="request");
+    $("plabel").textContent=m==="request"?"Topik yang kamu mau (wajib)":"Pesan (boleh dikosongkan)";
+    $("pesan").required=m==="request";
+    var p=$("presets");p.textContent="";
+    PRESETS[m].forEach(function(v){var b=el("button",null,rp(v));b.type="button";b.setAttribute("aria-pressed","false");b.onclick=function(){$("jumlah").value=v;[].forEach.call(p.children,function(c){c.setAttribute("aria-pressed",c===b)})};p.appendChild(b)});
+    $("kirim").textContent=m==="request"?"Bayar & masuk antrean":"Lanjut bayar";
+  }
+  $("tabS").onclick=function(){setMode("support")};$("tabR").onclick=function(){setMode("request")};
+  setMode("support");
+
+  function list(id,items,opts){
+    var ol=$(id);ol.textContent="";
+    if(!items||!items.length){ol.appendChild(el("li","empty",opts.empty));return}
+    var max=Math.max.apply(null,items.map(function(x){return x.jumlah}))||1;
+    items.forEach(function(x,i){
+      var li=el("li","item"+(opts.done?" done":"")+(i===0&&!opts.done&&opts.rank?" top":""));
+      li.appendChild(el("div","rank",opts.done?"✓":String(opts.rank?x.rank:i+1)));
+      var who=el("div","who");who.appendChild(el("b",null,x.nama));who.appendChild(el("span","amt",rp(x.jumlah)));li.appendChild(who);
+      li.firstChild.style.gridRow="1 / span 3";
+      if(x.pesan){var m=el("div","msg",x.pesan);m.style.gridColumn="2";li.appendChild(m)}
+      if(opts.rank){var b=el("div","bar");var bi=el("i");bi.style.width=Math.max(4,x.jumlah/max*100)+"%";b.appendChild(bi);li.appendChild(b)}
+      if(x.balasan){var r=el("div","reply");r.appendChild(el("small",null,"Balasan admin"));r.appendChild(document.createTextNode(x.balasan));li.appendChild(r)}
+      ol.appendChild(li);
+    });
+  }
+  function render(s){
+    state=s;min=s.minAmount;$("jumlah").min=min;$("usr").textContent=s.user;
+    list("antre",s.antre,{rank:true,empty:"Belum ada request berbayar. Jadilah yang pertama."});
+    list("selesai",s.selesai,{done:true,empty:"Belum ada request yang selesai."});
+    list("pendukung",s.pendukung,{empty:"Belum ada pendukung. Jadilah yang pertama."});
+    var wl=s.wishlist||[];$("wishSec").hidden=!wl.length;
+    var w=$("wish");w.textContent="";
+    wl.forEach(function(x){var a=el("a");a.href=safeUrl(x.url)||"#";a.target="_blank";a.rel="noopener";
+      if(safeUrl(x.image)){var im=el("img");im.src=x.image;im.alt="";im.loading="lazy";a.appendChild(im)}
+      a.appendChild(el("b",null,x.title));if(x.price)a.appendChild(el("span","amt",rp(x.price)));w.appendChild(a)});
+    var md=s.mode||"campur",tabs=document.querySelector(".tabs");
+    tabs.hidden=md!=="campur";if(md!=="campur"&&mode!==md)setMode(md);
+    $("qSec").hidden=md==="support";$("supSec").hidden=md==="request";
+    $("doneSec").hidden=!(s.selesai&&s.selesai.length)||md==="support";
+  }
+  function refresh(){fetch("/api/state").then(function(r){return r.json()}).then(render).catch(function(){})}
+  refresh();setInterval(refresh,30000);
+
+  function showPay(d){
+    $("modal").hidden=false;$("mcode").textContent="Kode #"+d.code;$("mstat").textContent="Menunggu pembayaran…";
+    var box=$("mpay");box.textContent="";
+    var q=d.pay&&d.pay.qris,img=null;
+    if(typeof q==="string"){
+      if(/^https:\/\//.test(q)||/^data:image\//.test(q))img=q;
+      else if(/^[A-Za-z0-9+\/=]{200,}$/.test(q))img="data:image/png;base64,"+q;
+    }
+    if(img){var i=el("img","qr");i.src=img;i.alt="Kode QRIS untuk membayar "+rp(d.jumlah);box.appendChild(i)}
+    else if(q){box.appendChild(el("p","hint","QRIS belum bisa ditampilkan sebagai gambar. Buka halaman pembayaran di bawah."))}
+    box.appendChild(el("p",null,"Total "+rp(d.jumlah)));
+    var u=safeUrl(d.pay&&(d.pay.url));var a=$("murl");a.hidden=!u;if(u)a.href=u;
+    clearInterval(polling);var n=0;
+    polling=setInterval(function(){
+      n++;if(n>180){clearInterval(polling);$("mstat").textContent="Waktu habis. Buat donasi baru kalau belum membayar.";return}
+      fetch("/api/requests/"+d.id+"/status").then(function(r){return r.json()}).then(function(j){
+        if(j.status==="antre"||j.status==="didukung"){clearInterval(polling);$("mstat").textContent="Pembayaran diterima. Terima kasih! 💛";refresh();setTimeout(function(){$("modal").hidden=true},2500)}
+        else if(j.status==="kedaluwarsa"){clearInterval(polling);$("mstat").textContent="Pembayaran kedaluwarsa. Buat donasi baru."}
+      }).catch(function(){});
+    },5000);
+  }
+  $("mclose").onclick=function(){clearInterval(polling);$("modal").hidden=true};
+
+  $("f").addEventListener("submit",function(ev){
+    ev.preventDefault();$("err").textContent="";
+    var jumlah=Math.floor(Number($("jumlah").value));
+    if(!(jumlah>=min)){$("err").textContent="Donasi minimal "+rp(min)+".";return}
+    $("kirim").disabled=true;
+    fetch("/api/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jenis:mode,nama:$("nama").value,pesan:$("pesan").value,jumlah:jumlah})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Gagal membuat donasi");return j})})
+      .then(function(d){$("kirim").disabled=false;$("pesan").value="";showPay(d)})
+      .catch(function(e){$("kirim").disabled=false;$("err").textContent=e.message});
+  });
+})();
+</script>
+</body>
+</html>
